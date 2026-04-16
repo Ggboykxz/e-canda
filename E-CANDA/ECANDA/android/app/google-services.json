@@ -1,0 +1,15 @@
+{
+  "react-nativefirebaseappdistribution": {},
+  "reactNativeFirebaseCore": {
+    "autorecovery": true,
+    "erroronmissingwebapi": true
+  },
+  "project_number": "YOUR_PROJECT_NUMBER",
+  "api_key": "YOUR_API_KEY",
+  "app_id": "1:YOUR_PROJECT_ID:android:YOUR_APP_ID",
+  "storage_bucket": "YOUR_PROJECT_ID.appspot.com",
+  "messaging_sender_id": "YOUR_PROJECT_NUMBER",
+  "auth_domain": "YOUR_PROJECT_ID.firebaseauth.com",
+  "database_url": "https://YOUR_PROJECT_ID.firebaseio.com",
+  "is_admob_enabled": false
+}
