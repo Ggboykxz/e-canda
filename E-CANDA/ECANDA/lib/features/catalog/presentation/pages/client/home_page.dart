@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import '../../../../core/constants/colors.dart';
-import '../../../../core/utils/formatters.dart';
-import '../../../catalog/domain/entities/product_entity.dart';
-import '../../../catalog/domain/entities/shop_entity.dart';
+import '../../../../../core/constants/colors.dart';
+import '../../../../../core/utils/formatters.dart';
+import '../../../domain/entities/product_entity.dart';
+import '../../../domain/entities/shop_entity.dart';
+import '../../../domain/entities/category_entity.dart';
 
 class ClientHomePage extends StatefulWidget {
   const ClientHomePage({super.key});

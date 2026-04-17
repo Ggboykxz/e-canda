@@ -1,102 +1,128 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/colors.dart';
+import '../../../../../core/constants/colors.dart';
 
-class DeliveryHomePage extends StatefulWidget {
+class DeliveryHomePage extends StatelessWidget {
   const DeliveryHomePage({super.key});
-
-  @override
-  State<DeliveryHomePage> createState() => _DeliveryHomePageState();
-}
-
-class _DeliveryHomePageState extends State<DeliveryHomePage> {
-  bool _isOnline = true;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Livreur ECANDA'),
-        actions: [
-          IconButton(icon: const Icon(Icons.notifications), onPressed: () {}),
-        ],
-      ),
-      body: Column(
+      appBar: AppBar(title: const Text('Tableau de bord')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
         children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            color: _isOnline ? AppColors.success.withOpacity(0.2) : AppColors.error.withOpacity(0.2),
-            child: Row(
-              children: [
-                Icon(_isOnline ? Icons.circle : Icons.circle_outlined, color: _isOnline ? AppColors.success : AppColors.error, size: 16),
-                const SizedBox(width: 8),
-                Text(_isOnline ? 'En ligne' : 'Hors ligne', style: TextStyle(color: _isOnline ? AppColors.success : AppColors.error, fontWeight: FontWeight.bold)),
-                const Spacer(),
-                Switch(value: _isOnline, onChanged: (v) => setState(() => _isOnline = v)),
-              ],
-            ),
-          ),
-          Expanded(
-            child: DefaultTabController(
-              length: 2,
-              child: Column(
-                children: [
-                  const TabBar(tabs: [Tab(text: 'Nouvelles'), Tab(text: 'Actives')]),
-                  Expanded(
-                    child: TabBarView(
-                      children: [
-                        _DeliveryList(),_DeliveryList(),],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 0,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.delivery_dining), label: 'Livraisons'),
-          BottomNavigationBarItem(icon: Icon(Icons.history), label: 'Historique'),
-          BottomNavigationBarItem(icon: Icon(Icons.account_wallet), label: 'Revenus'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil'),
+          _buildHeader(context),
+          const SizedBox(height: 24),
+          _buildStatCards(context),
+          const SizedBox(height: 24),
+          _buildCurrentOrder(context),
         ],
       ),
     );
   }
-}
 
-class _DeliveryList extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final deliveries = List.generate(5, (i) => {'id': 'LIV${1000 + i}', 'distance': '${2 + i} km', 'price': '${2000 + i * 500} XAF', 'address': 'Adresse de livraison ${i + 1}'});
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: deliveries.length,
-      itemBuilder: (context, index) {
-        final delivery = deliveries[index];
-        return Card(
-          margin: const EdgeInsets.only(bottom: 12),
+  Widget _buildHeader(BuildContext context) {
+    return Row(
+      children: [
+        const CircleAvatar(radius: 30, backgroundColor: AppColors.primaryLight),
+        const SizedBox(width: 16),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Bienvenue, John!', style: Theme.of(context).textTheme.headlineSmall),
+            Row(
+              children: [
+                const Icon(Icons.location_on, size: 16, color: AppColors.textSecondary),
+                const SizedBox(width: 4),
+                Text('En ligne', style: TextStyle(color: AppColors.textSecondary)),
+              ],
+            ),
+          ],
+        ),
+        const Spacer(),
+        Switch(value: true, onChanged: (value) {}),
+      ],
+    );
+  }
+
+  Widget _buildStatCards(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        _StatCard(label: 'Gains du jour', value: '25,000 F', icon: Icons.monetization_on),
+        _StatCard(label: 'Livraisons', value: '5', icon: Icons.delivery_dining),
+        _StatCard(label: 'Distance', value: '12 km', icon: Icons.map),
+      ],
+    );
+  }
+
+  Widget _buildCurrentOrder(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Livraison en cours', style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 12),
+        Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text(delivery['id']!, style: Theme.of(context).textTheme.titleMedium),
-                  Text(delivery['price']!, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppColors.success, fontWeight: FontWeight.bold)),
-                ]),
-                const SizedBox(height: 8),
-                Row(children: [const Icon(Icons.location_on, size: 16, color: AppColors.textSecondary), const SizedBox(width: 4), Text(delivery['address']!, style: Theme.of(context).textTheme.bodySmall)]),
-                const SizedBox(height: 4),
-                Row(children: [const Icon(Icons.directions, size: 16, color: AppColors.textSecondary), const SizedBox(width: 4), Text(delivery['distance']!, style: Theme.of(context).textTheme.bodySmall)]),
-                const SizedBox(height: 12),
-                SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () {}, child: const Text('Accepter'))),
+                Row(
+                  children: [
+                    const Icon(Icons.store, color: AppColors.primary),
+                    const SizedBox(width: 12),
+                    const Text('Boutique ABC'),
+                    const Spacer(),
+                    TextButton(onPressed: () {}, child: const Text('Appeler')),
+                  ],
+                ),
+                const Divider(),
+                Row(
+                  children: [
+                    const Icon(Icons.person_pin_circle, color: AppColors.primary),
+                    const SizedBox(width: 12),
+                    const Text('Client XYZ'),
+                    const Spacer(),
+                    TextButton(onPressed: () {}, child: const Text('Appeler')),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {},
+                    child: const Text('Voir les détails'),
+                  ),
+                ),
               ],
             ),
           ),
-        );
-      },
+        ),
+      ],
+    );
+  }
+}
+
+class _StatCard extends StatelessWidget {
+  final String label;
+  final String value;
+  final IconData icon;
+
+  const _StatCard({
+    required this.label,
+    required this.value,
+    required this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Icon(icon, size: 32, color: AppColors.primary),
+        const SizedBox(height: 8),
+        Text(value, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+        Text(label, style: Theme.of(context).textTheme.bodySmall),
+      ],
     );
   }
 }

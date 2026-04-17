@@ -26,21 +26,21 @@ extension DioExtension on Dio {
 }
 
 extension FirebaseAuthExtension on FirebaseAuth {
-  User? get currentUser => currentUser;
+  User? get currentUser => this.currentUser;
   
-  Stream<User?> get authStateChanges => authStateChanges();
+  Stream<User?> get authStateChanges => this.authStateChanges();
 }
 
 extension FirebaseFirestoreExtension on FirebaseFirestore {
   CollectionReference<Map<String, dynamic>> collection(String path) => 
-      collection(path);
+      this.collection(path);
   
   DocumentReference<Map<String, dynamic>> doc(String path) => 
-      doc(path);
+      this.doc(path);
 }
 
 extension FirebaseStorageExtension on FirebaseStorage {
-  Reference ref(String path) => ref(path);
+  Reference ref(String path) => this.ref(path);
 }
 
 extension GeolocatorExtension on Geolocator {

@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
-import '../../../catalog/domain/entities/product_entity.dart';
-import '../../../catalog/domain/entities/shop_entity.dart';
+import '../../domain/entities/product_entity.dart';
+import '../../domain/entities/shop_entity.dart';
+import '../../domain/entities/category_entity.dart';
 
 abstract class CatalogState extends Equatable {
   const CatalogState();
@@ -16,7 +17,7 @@ class CatalogLoaded extends CatalogState {
   final List<ProductEntity> products;
   final List<ShopEntity> shops;
   final List<CategoryEntity> categories;
-  final List<CartItem>> cart;
+  final List<CartItem> cart;
 
   const CatalogLoaded({
     this.products = const [],
@@ -53,11 +54,11 @@ class CatalogError extends CatalogState {
   List<Object?> get props => [message];
 }
 
-class CartItem {
+class CartItem extends Equatable {
   final ProductEntity product;
   final int quantity;
 
-  CartItem({required this.product, this.quantity = 1});
+  const CartItem({required this.product, this.quantity = 1});
 
   double get total => product.price * quantity;
 
@@ -67,4 +68,7 @@ class CartItem {
       quantity: quantity ?? this.quantity,
     );
   }
+
+  @override
+  List<Object?> get props => [product, quantity];
 }

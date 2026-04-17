@@ -1,112 +1,71 @@
 import 'package:equatable/equatable.dart';
-import '../../catalog/domain/entities/product_entity.dart';
+import '../../../catalog/domain/entities/product_entity.dart';
 
-enum OrderStatus {
-  pending,
-  confirmed,
-  preparing,
-  readyForPickup,
-  pickedUp,
-  inTransit,
-  delivered,
-  cancelled,
-  refunded,
-}
-
-enum PaymentMethod { moovMoney, airtelMoney, cash, card }
-
-class CartItemEntity extends Equatable {
-  final String id;
-  final ProductEntity product;
-  final int quantity;
-  final double price;
-
-  const CartItemEntity({
-    required this.id,
-    required this.product,
-    required this.quantity,
-    required this.price,
-  });
-
-  double get total => price * quantity;
-
-  @override
-  List<Object?> get props => [id, product, quantity, price];
-}
-
-class CartEntity extends Equatable {
-  final String id;
-  final String userId;
-  final List<CartItemEntity> items;
-  final String? shopId;
-  final DateTime updatedAt;
-
-  const CartEntity({
-    required this.id,
-    required this.userId,
-    this.items = const [],
-    this.shopId,
-    required this.updatedAt,
-  });
-
-  double get subtotal => items.fold(0, (sum, item) => sum + item.total);
-  
-  int get totalItems => items.fold(0, (sum, item) => sum + item.quantity);
-  
-  bool get isEmpty => items.isEmpty;
-
-  @override
-  List<Object?> get props => [id, userId, items, shopId, updatedAt];
-}
+enum OrderStatus { pending, confirmed, processing, shipped, delivered, cancelled, returned }
 
 class OrderEntity extends Equatable {
   final String id;
   final String userId;
-  final String? shopId;
-  final String? deliveryId;
-  final List<CartItemEntity> items;
+  final List<OrderItemEntity> items;
   final double subtotal;
   final double deliveryFee;
   final double total;
   final OrderStatus status;
+  final String paymentMethod;
   final String deliveryAddress;
-  final double deliveryLatitude;
-  final double deliveryLongitude;
-  final PaymentMethod paymentMethod;
-  final String? paymentStatus;
-  final String? notes;
+  final double? deliveryLatitude;
+  final double? deliveryLongitude;
   final DateTime createdAt;
   final DateTime? updatedAt;
 
   const OrderEntity({
     required this.id,
     required this.userId,
-    this.shopId,
-    this.deliveryId,
-    this.items = const [],
+    required this.items,
     required this.subtotal,
     required this.deliveryFee,
     required this.total,
     this.status = OrderStatus.pending,
-    required this.deliveryAddress,
-    required this.deliveryLatitude,
-    required this.deliveryLongitude,
     required this.paymentMethod,
-    this.paymentStatus,
-    this.notes,
+    required this.deliveryAddress,
+    this.deliveryLatitude,
+    this.deliveryLongitude,
     required this.createdAt,
     this.updatedAt,
   });
 
-  bool get isPending => status == OrderStatus.pending;
-  bool get isCancelled => status == OrderStatus.cancelled;
-  bool get isDelivered => status == OrderStatus.delivered;
-
   @override
   List<Object?> get props => [
-        id, userId, shopId, deliveryId, items, subtotal, deliveryFee,
-        total, status, deliveryAddress, deliveryLatitude,
-        deliveryLongitude, paymentMethod, paymentStatus, notes,
-        createdAt, updatedAt,
+        id, userId, items, subtotal, deliveryFee, total, status, paymentMethod,
+        deliveryAddress, deliveryLatitude, deliveryLongitude, createdAt, updatedAt,
       ];
+}
+
+class OrderItemEntity extends Equatable {
+  final String productId;
+  final String productName;
+  final String productImage;
+  final double price;
+  final int quantity;
+
+  const OrderItemEntity({
+    required this.productId,
+    required this.productName,
+    required this.productImage,
+    required this.price,
+    required this.quantity,
+  });
+
+  factory OrderItemEntity.fromProduct(ProductEntity product, int quantity) {
+    return OrderItemEntity(
+      productId: product.id,
+      productName: product.name,
+      productImage: product.mainImage,
+      price: product.price,
+      quantity: quantity,
+    );
+  }
+
+  @override
+  List<Object?> get props => [productId, productName, productImage, price, quantity];
 }

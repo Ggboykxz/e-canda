@@ -103,7 +103,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Stream<UserEntity?> get authStateChanges {
-    return dataSource.authStateChanges?.map((data) {
+    return dataSource.authStateChanges.map((data) {
       if (data == null) return null;
       return _mapToEntity(data);
     });

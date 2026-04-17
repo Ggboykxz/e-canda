@@ -8,11 +8,11 @@ abstract class AuthDataSource {
   Future<Map<String, dynamic>> signUp(String email, String password, String firstName, String lastName, String? phone, UserRole role);
   Future<Map<String, dynamic>> signIn(String email, String password);
   Future<void> signOut();
-  Future<Map<String, dynamic>? getCurrentUser();
+  Future<Map<String, dynamic>?> getCurrentUser();
   Future<void> updateProfile(String uid, Map<String, dynamic> data);
   Future<void> sendPasswordResetEmail(String email);
   Future<bool> isEmailVerified();
-  Stream<Map<String, dynamic>? get authStateChanges;
+  Stream<Map<String, dynamic>?> get authStateChanges;
   Future<Map<String, dynamic>> signInWithGoogle();
   Future<Map<String, dynamic>> signInWithFacebook();
 }
@@ -28,10 +28,10 @@ class AuthDataSourceImpl implements AuthDataSource {
     GoogleSignIn? googleSignIn,
   })  : _auth = auth ?? FirebaseAuth.instance,
         _firestore = firestore ?? FirebaseFirestore.instance,
-        _googleSignIn = googleSignIn ?? GoogleSignIn();
+        _googleSignIn = googleSignIn ?? GoogleSignIn.standard();
 
   @override
-  Future<Map<String, dynamic> signUp(String email, String password, String firstName, String lastName, String? phone, UserRole role) async {
+  Future<Map<String, dynamic>> signUp(String email, String password, String firstName, String lastName, String? phone, UserRole role) async {
     try {
       final credential = await _auth.createUserWithEmailAndPassword(
         email: email,
@@ -70,7 +70,7 @@ class AuthDataSourceImpl implements AuthDataSource {
   }
 
   @override
-  Future<Map<String, dynamic> signIn(String email, String password) async {
+  Future<Map<String, dynamic>> signIn(String email, String password) async {
     try {
       final credential = await _auth.signInWithEmailAndPassword(
         email: email,
@@ -97,10 +97,11 @@ class AuthDataSourceImpl implements AuthDataSource {
   @override
   Future<void> signOut() async {
     await _auth.signOut();
+    await _googleSignIn.signOut();
   }
 
   @override
-  Future<Map<String, dynamic>? getCurrentUser() async {
+  Future<Map<String, dynamic>?> getCurrentUser() async {
     final user = _auth.currentUser;
     if (user == null) return null;
 
@@ -127,7 +128,7 @@ class AuthDataSourceImpl implements AuthDataSource {
   }
 
   @override
-  Stream<Map<String, dynamic>? get authStateChanges;
+  Stream<Map<String, dynamic>?> get authStateChanges {
     return _auth.authStateChanges().asyncMap((user) async {
       if (user == null) return null;
       final doc = await _firestore.collection('users').doc(user.uid).get();
@@ -136,7 +137,7 @@ class AuthDataSourceImpl implements AuthDataSource {
   }
 
   @override
-  Future<Map<String, dynamic> signInWithGoogle() async {
+  Future<Map<String, dynamic>> signInWithGoogle() async {
     final googleUser = await _googleSignIn.signIn();
     if (googleUser == null) {
       throw AuthException(message: 'Connexion Google annulée');
@@ -173,7 +174,7 @@ class AuthDataSourceImpl implements AuthDataSource {
   }
 
   @override
-  Future<Map<String, dynamic> signInWithFacebook() async {
+  Future<Map<String, dynamic>> signInWithFacebook() async {
     final facebookAuth = FacebookAuthProvider();
     final userCredential = await _auth.signInWithPopup(facebookAuth);
     final user = userCredential.user!;
