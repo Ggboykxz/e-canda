@@ -32,8 +32,7 @@ class _RegisterPageState extends State<RegisterPage> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(state.message)),
             );
-          }
-          if (state is AuthSuccess) {
+          } else if (state is AuthSuccess) {
             context.go('/verify-email');
           }
         },
@@ -130,22 +129,4 @@ class _RegisterPageState extends State<RegisterPage> {
           );
     }
   }
-}
-
-class SignUpEvent {
-  final String email;
-  final String password;
-  final String firstName;
-  final String lastName;
-  final String? phone;
-  final UserRole role;
-
-  SignUpEvent({
-    required this.email,
-    required this.password,
-    required this.firstName,
-    required this.lastName,
-    this.phone,
-    required this.role,
-  });
 }

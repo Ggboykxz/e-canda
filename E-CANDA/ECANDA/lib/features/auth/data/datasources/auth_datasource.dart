@@ -28,7 +28,7 @@ class AuthDataSourceImpl implements AuthDataSource {
     GoogleSignIn? googleSignIn,
   })  : _auth = auth ?? FirebaseAuth.instance,
         _firestore = firestore ?? FirebaseFirestore.instance,
-        _googleSignIn = googleSignIn ?? GoogleSignIn.standard();
+        _googleSignIn = googleSignIn ?? GoogleSignIn();
 
   @override
   Future<Map<String, dynamic>> signUp(String email, String password, String firstName, String lastName, String? phone, UserRole role) async {
@@ -175,29 +175,7 @@ class AuthDataSourceImpl implements AuthDataSource {
 
   @override
   Future<Map<String, dynamic>> signInWithFacebook() async {
-    final facebookAuth = FacebookAuthProvider();
-    final userCredential = await _auth.signInWithPopup(facebookAuth);
-    final user = userCredential.user!;
-
-    final doc = await _firestore.collection('users').doc(user.uid).get();
-    if (!doc.exists) {
-      await _firestore.collection('users').doc(user.uid).set({
-        'uid': user.uid,
-        'email': user.email,
-        'firstName': user.displayName?.split(' ').first,
-        'lastName': user.displayName?.split(' ').last,
-        'photoUrl': user.photoURL,
-        'role': UserRole.client.name,
-        'isEmailVerified': true,
-        'isPhoneVerified': false,
-        'isActive': true,
-        'createdAt': DateTime.now().toIso8601String(),
-        'updatedAt': DateTime.now().toIso8601String(),
-      });
-    }
-
-    final updatedDoc = await _firestore.collection('users').doc(user.uid).get();
-    return updatedDoc.data()!;
+    throw UnimplementedError();
   }
 
   String _getAuthErrorMessage(String code) {

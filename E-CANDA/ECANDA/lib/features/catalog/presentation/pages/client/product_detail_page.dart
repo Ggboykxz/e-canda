@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/constants/colors.dart';
 import '../../../domain/entities/product_entity.dart';
 import '../../bloc/catalog_bloc.dart';
-import '../../bloc/catalog_event.dart';
 
 class ProductDetailPage extends StatefulWidget {
   final String productId;
@@ -169,7 +168,7 @@ class AddToCart extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton.icon(
       onPressed: () {
-        context.read<CatalogBloc>().add(AddToCartEvent(product, 1));
+        context.read<CatalogBloc>().add(AddItemToCartEvent(product, 1));
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Ajouté au panier!')),
         );
@@ -178,11 +177,4 @@ class AddToCart extends StatelessWidget {
       label: const Text('Ajouter au panier'),
     );
   }
-}
-
-class AddToCartEvent {
-  final ProductEntity product;
-  final int quantity;
-
-  AddToCartEvent(this.product, this.quantity);
 }

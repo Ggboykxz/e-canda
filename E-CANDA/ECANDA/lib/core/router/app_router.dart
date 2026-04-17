@@ -1,5 +1,4 @@
 import 'package:go_router/go_router.dart';
-import 'package:flutter/material.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/auth/presentation/pages/verify_email_page.dart';
@@ -24,20 +23,22 @@ class AppRouter {
         builder: (context, state) => const VerifyEmailPage(),
       ),
       GoRoute(
-        path: '/client/home',
+        path: '/home',
         builder: (context, state) => const ClientHomePage(),
       ),
       GoRoute(
-        path: '/client/product/:id',
-        builder: (context, state) => ProductDetailPage(productId: state.pathParameters['id']!),
+        path: '/product/:id',
+        builder: (context, state) =>
+            ProductDetailPage(productId: state.pathParameters['id']!),
       ),
       GoRoute(
-        path: '/client/cart',
+        path: '/cart',
         builder: (context, state) => const CartPage(),
       ),
       GoRoute(
-        path: '/client/order/:id',
-        builder: (context, state) => OrderDetailPage(orderId: state.pathParameters['id']!),
+        path: '/order/:id',
+        builder: (context, state) =>
+            OrderDetailPage(orderId: state.pathParameters['id']!),
       ),
     ],
   );

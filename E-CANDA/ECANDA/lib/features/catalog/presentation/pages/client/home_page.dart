@@ -103,7 +103,7 @@ class _HomeTab extends StatelessWidget {
                         width: 70,
                         height: 70,
                         decoration: BoxDecoration(
-                          color: AppColors.primaryLight.withOpacity(0.3),
+                          color: AppColors.primaryLight.withAlpha((255 * 0.3).round()),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Icon(
@@ -319,10 +319,10 @@ class _ProfileTab extends StatelessWidget {
 }
 
 final categories = [
-  CategoryEntity(id: '1', name: 'Alimentation', createdAt: DateTime.now()),
-  CategoryEntity(id: '2', name: 'Boissons', createdAt: DateTime.now()),
-  CategoryEntity(id: '3', name: 'Vêtements', createdAt: DateTime.now()),
-  CategoryEntity(id: '4', name: 'Electronique', createdAt: DateTime.now()),
-  CategoryEntity(id: '5', name: 'Maison', createdAt: DateTime.now()),
-  CategoryEntity(id: '6', name: 'Beauté', createdAt: DateTime.now()),
+  const CategoryEntity(id: '1', name: 'Alimentation'),
+  const CategoryEntity(id: '2', name: 'Boissons'),
+  const CategoryEntity(id: '3', name: 'Vêtements'),
+  const CategoryEntity(id: '4', name: 'Electronique'),
+  const CategoryEntity(id: '5', name: 'Maison'),
+  const CategoryEntity(id: '6', name: 'Beauté'),
 ];
